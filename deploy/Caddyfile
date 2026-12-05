@@ -1,5 +1,5 @@
 # 主機名稱都由 Caddy 自動申請、續期 Let's Encrypt 憑證
-# DNS（Cloudflare，灰雲）：multivoice / relay / gvg 的 A 紀錄指向本機固定 IP
+# DNS（Cloudflare，灰雲）：multivoice / relay / gvg / sisepai 的 A 紀錄指向本機固定 IP
 
 multivoice.xiaoyu0708.ip-ddns.com {
 	root * /srv/web
@@ -25,6 +25,12 @@ gvg.xiaoyu0708.ip-ddns.com {
 modhelmx.xiaoyu0708.ip-ddns.com {
 	# ModHelmX Web 後台跑在樹莓派（區網 192.168.0.4:8001），這裡只負責 HTTPS
 	reverse_proxy 192.168.0.4:8001
+}
+
+sisepai.xiaoyu0708.ip-ddns.com {
+	# 四色牌（另一個 docker compose 專案 遊戲/四色牌/deploy，埠 8770 發佈在本機）
+	# 網頁、/api 與 /ws（WebSocket）都由同一個 Node 伺服器提供，Caddy 只負責 HTTPS
+	reverse_proxy host.docker.internal:8770
 }
 
 relay.xiaoyu0708.ip-ddns.com {
